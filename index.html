@@ -3,40 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>图片压缩 / 格式转换 - 免费在线，图片不上传</title>
-<meta name="description" content="免费在线图片压缩与格式转换：批量把 JPG/PNG/WebP 互转，调质量、缩尺寸、压到指定 KB。纯浏览器本地处理，图片不上传服务器，免注册打开即用。">
+<title>图片压缩 / 格式转换 - 免费在线，支持 HEIC/WebP，图片不上传</title>
+<meta name="description" content="免费在线图片压缩与格式转换：批量把 JPG/PNG/WebP 互转，支持 iPhone HEIC 照片本地解码，调质量、缩尺寸、压到指定 KB 范围（报名照、护照、附件限大小）。纯浏览器本地处理，图片不上传服务器，免注册打开即用。">
 <style>
-  body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f6f7f9;color:#1c2333}
-  main{max-width:860px;margin:0 auto;padding:28px 16px 48px}
-  h1{font-size:26px;margin:0 0 8px} .sub{color:#5a6478;margin:0 0 20px;line-height:1.6}
-  #drop{border:2px dashed #b9c2d4;border-radius:14px;background:#fff;padding:36px 16px;text-align:center;cursor:pointer}
-  #drop.over{border-color:#3b6fe0;background:#eef3ff}
-  .panel{background:#fff;border:1px solid #e3e7ef;border-radius:14px;padding:16px;margin-top:16px}
-  .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-  label{font-size:14px;color:#39415a} select,input[type=number]{padding:6px 8px;border:1px solid #c8d0de;border-radius:8px}
-  button{background:#3b6fe0;color:#fff;border:0;border-radius:9px;padding:9px 18px;font-size:15px;cursor:pointer}
+  :root{--ink:#1c2333;--muted:#5a6478;--line:#e3e7ef;--accent:#3b6fe0;--bg:#f6f7f9;--card:#fff;--ok:#178a4c;--warn:#c05621}
+  *{box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:var(--bg);color:var(--ink);line-height:1.5}
+  main{max-width:920px;margin:0 auto;padding:28px 16px 48px}
+  h1{font-size:26px;margin:0 0 8px} .sub{color:var(--muted);margin:0 0 20px;line-height:1.65}
+  #drop{border:2px dashed #b9c2d4;border-radius:14px;background:var(--card);padding:34px 16px;text-align:center;cursor:pointer;outline:none}
+  #drop:focus,#drop:hover{border-color:var(--accent)} #drop.over{border-color:var(--accent);background:#eef3ff}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+  .row{display:flex;flex-wrap:wrap;gap:14px 16px;align-items:center}
+  .row.tight{gap:8px 10px}
+  label{font-size:14px;color:#39415a}
+  select,input[type=number]{padding:6px 8px;border:1px solid #c8d0de;border-radius:8px;font-size:14px;background:#fff;color:var(--ink)}
+  input[type=number]{width:86px}
+  button{background:var(--accent);color:#fff;border:0;border-radius:9px;padding:9px 18px;font-size:15px;cursor:pointer;font-family:inherit}
   button:disabled{background:#a9b8d8;cursor:default} button.ghost{background:#eef1f7;color:#2c3a58}
-  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  button.small{padding:5px 11px;font-size:13px;border-radius:7px}
+  .chip{background:#eef1f7;color:#2c3a58;border:1px solid transparent;border-radius:999px;padding:7px 13px;font-size:14px}
+  .chip.on{background:#eaf1ff;color:var(--accent);border-color:#b9cdf6;font-weight:600}
+  .preset-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:12px;border-bottom:1px solid #edf0f5}
+  .preset-desc{font-size:13px;color:var(--muted);flex:1 1 220px;min-width:0}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px;min-width:640px}
   th,td{padding:8px 6px;border-bottom:1px solid #edf0f5;text-align:left;vertical-align:middle}
-  td img{width:52px;height:52px;object-fit:cover;border-radius:8px;display:block}
-  .ok{color:#178a4c;font-weight:600}.warn{color:#c05621}.muted{color:#7a8398}
+  th{color:var(--muted);font-weight:600;font-size:13px;white-space:nowrap}
+  td img.thumb{width:52px;height:52px;object-fit:cover;border-radius:8px;display:block;background:#eef1f7}
+  .fname{max-width:190px;word-break:break-all}
+  .small{font-size:13px} .muted{color:var(--muted)}
+  .ok{color:var(--ok);font-weight:600}.warn{color:var(--warn);font-weight:600}
+  .note-line{font-size:12.5px;color:var(--warn);margin-top:3px;line-height:1.5}
+  .note-line.info{color:var(--muted)}
+  .acts{white-space:nowrap} .acts > * + *{margin-left:6px}
+  a.dl-link{display:inline-block;padding:5px 11px;border-radius:7px;background:var(--accent);color:#fff;text-decoration:none;font-size:13px}
+  #budgetHint{min-height:18px;margin:10px 0 0}
+  .swipe-hint{display:none;margin:8px 0 0}
+  #done-card{border:1px solid #c9d8f5;background:#eff5ff;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7}
+  #comparePanel .cmp-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+  .cmp-labels{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px;gap:8px}
+  .cmp-stage{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .cmp-stage img{display:block;width:100%;height:auto;max-height:480px;object-fit:contain}
+  #cmpOverlay{position:absolute;inset:0;width:100%;height:100%;max-height:none;clip-path:inset(0 0 0 50%)}
+  .cmp-tag{position:absolute;top:8px;font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(28,35,51,.72);color:#fff}
+  .cmp-tag.left{left:8px}.cmp-tag.right{right:8px}
+  #cmpRange{width:100%;margin:14px 0 4px;accent-color:var(--accent)}
+  .info ul{margin:8px 0 0;padding-left:20px;color:#48536a;font-size:13.5px;line-height:1.8}
   footer{margin-top:28px;color:#7a8398;font-size:13px;line-height:1.8}
-  a{color:#3b6fe0}
+  a{color:var(--accent)}
+  [hidden]{display:none !important}
+  @media (max-width:640px){
+    main{padding:18px 12px 36px}
+    h1{font-size:22px}
+    .panel{padding:13px;border-radius:12px}
+    .row{gap:10px 12px}
+    #drop{padding:24px 12px}
+    table{font-size:13px}
+    .swipe-hint{display:block}
+  }
 </style>
 </head>
 <body>
 <main>
   <h1>图片压缩 / 格式转换</h1>
-  <p class="sub">批量压缩图片、JPG / PNG / WebP 互转，可调质量、限制最大边长，或压到指定 KB 以内（适合报名照、附件限大小等场景）。<strong>纯浏览器本地处理，图片不上传服务器</strong>，免注册，打开即用。</p>
+  <p class="sub">批量压缩图片、JPG / PNG / WebP 互转，可调质量、限制最大边长，或压到指定 KB 范围内（报名照、护照、附件限大小）。支持 iPhone <strong>HEIC</strong> 照片在浏览器本地解码。<strong>纯浏览器本地处理，图片不上传服务器</strong>，免注册，打开即用。</p>
 
-  <div id="drop" tabindex="0">
+  <div id="drop" tabindex="0" role="button" aria-label="选择或拖入图片">
     <p style="margin:0;font-size:17px">把图片拖到这里，或点击选择</p>
-    <p class="muted" style="margin:8px 0 0">支持 JPG / PNG / WebP / GIF / BMP，可多选</p>
-    <input id="file" type="file" accept="image/*" multiple hidden>
+    <p class="muted" style="margin:8px 0 0">支持 JPG / PNG / WebP / HEIC / AVIF / GIF / BMP，可多选，也可直接粘贴</p>
+    <input id="file" type="file" accept="image/*,.heic,.heif" multiple hidden>
   </div>
 
   <div class="panel">
-    <div class="row">
+    <div class="preset-bar" id="presetRow" aria-label="场景预设"></div>
+    <p class="small muted" style="margin:8px 0 0">场景预设（点一下套用；手动改任何参数即回到自定义）</p>
+
+    <div class="row" style="margin-top:14px">
       <label>输出格式
         <select id="format">
           <option value="jpeg" selected>JPG（体积小）</option>
@@ -50,44 +93,88 @@
       <label>最大边长
         <select id="maxSide">
           <option value="0">不缩放</option>
+          <option value="2560">2560 px</option>
           <option value="1920" selected>1920 px</option>
+          <option value="1600">1600 px</option>
           <option value="1280">1280 px</option>
           <option value="800">800 px</option>
+          <option value="640">640 px</option>
         </select>
       </label>
-      <label>目标大小（KB，0=不限）
-        <input id="targetKB" type="number" min="0" value="0" style="width:80px">
-      </label>
     </div>
+
+    <div class="row" style="margin-top:14px">
+      <label>最大 KB（上限，0=不限）
+        <input id="targetKB" type="number" min="0" step="1" value="0" inputmode="numeric">
+      </label>
+      <label>最小 KB（下限，0=不限）
+        <input id="minKB" type="number" min="0" step="1" value="0" inputmode="numeric">
+      </label>
+      <span class="muted small">如教资照片：最大 200；国考/护照：最小 20、最大 100</span>
+    </div>
+    <p id="budgetHint" class="small muted"></p>
+
     <div class="row" style="margin-top:14px">
       <button id="run" disabled>开始压缩</button>
       <button id="zip" class="ghost" disabled>全部打包下载 ZIP</button>
       <button id="clear" class="ghost" disabled>清空</button>
-      <span id="status" class="muted"></span>
+      <span id="status" class="muted small" aria-live="polite"></span>
     </div>
   </div>
 
   <div class="panel" id="listPanel" hidden>
-    <table>
-      <thead><tr><th></th><th>文件</th><th>原始</th><th>压缩后</th><th>变化</th><th></th></tr></thead>
-      <tbody id="tbody"></tbody>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>文件</th><th>原始</th><th>压缩后</th><th>变化</th><th>操作</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="muted small swipe-hint">左右滑动表格可查看完整列与「对比 / 下载」按钮。</p>
   </div>
 
-  <div id="done-card" hidden style="border:1px solid #c9d8f5;background:#eff5ff;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7">
-    <strong>压缩完成。</strong>还要换证件照底色？同系列的
-    <a href="https://ka-ggg.github.io/id-photo-bg/?utm_source=image-compress&utm_medium=done">证件照换底色</a>
-    白底/蓝底/红底一键换，同样在浏览器本地处理，照片不上传。
+  <div class="panel" id="comparePanel" hidden>
+    <div class="cmp-head">
+      <strong id="cmpTitle">对比预览</strong>
+      <button id="cmpClose" class="ghost small" type="button">关闭</button>
+    </div>
+    <div class="cmp-labels"><span>原图 · <span id="cmpBefore"></span></span><span>压缩后 · <span id="cmpAfter"></span></span></div>
+    <div class="cmp-stage" id="cmpStage">
+      <img id="cmpBase" alt="原图">
+      <img id="cmpOverlay" alt="压缩后">
+      <span class="cmp-tag left">原图</span><span class="cmp-tag right">压缩后</span>
+    </div>
+    <input type="range" id="cmpRange" min="0" max="100" value="50" aria-label="对比滑杆">
+    <p class="muted small" style="margin:4px 0 0">拖动滑杆：左边是原图，右边是压缩后。两张图按同一显示框等比缩放，只用于比较画质。</p>
+  </div>
+
+  <div id="done-card" hidden>
+    <strong>压缩完成。</strong>还要换证件照底色或给图片加水印？同系列的
+    <a href="https://ka-ggg.github.io/id-photo-bg/?utm_source=image-compress&amp;utm_medium=done">证件照换底色</a>（白底/蓝底/红底一键换、可按教资规格限 KB）和
+    <a href="https://ka-ggg.github.io/image-watermark/?utm_source=image-compress&amp;utm_medium=done">批量加水印</a>
+    同样在浏览器本地处理，照片不上传。
+  </div>
+
+  <div class="panel info">
+    <strong>说明</strong>
+    <ul>
+      <li><strong>EXIF 方向与隐私</strong>：按 EXIF 方向自动转正（手机竖拍不会躺倒）；Canvas 重编码会去掉定位、设备等 EXIF 元数据。</li>
+      <li><strong>目标大小</strong>：上限留约 3% 余量，如 200KB 在 1000 进制和 1024 进制下都不超；JPG/WebP 先二分质量，仍超限才逐步缩小尺寸（表格里会写明最终尺寸）；PNG 无损，只能靠缩小尺寸达到上限。下限用于国考/护照等「不能太小」的场景。</li>
+      <li><strong>HEIC</strong>：首次选择 HEIC 时按需加载约 1MB 的本地 HEIC 解码器（只加载一次），照片仍不上传；浏览器能原生解码时优先用浏览器解码。</li>
+      <li><strong>WebP</strong>：浏览器能原生编码 WebP 时用原生；Safari 等不能原生编码的浏览器会按需加载约 0.3MB 的本地 WebP 编码器，避免产出「扩展名 .webp、内容却是 PNG」的坏文件。</li>
+      <li><strong>AVIF</strong>：可作输入（浏览器支持时）；不提供 AVIF 输出——浏览器无原生编码器，需额外约 3.3MB WASM 且编码慢，报名/发图场景对方多打不开，市场核查后不做。</li>
+      <li><strong>大图上限</strong>：画布面积上限约 1677 万像素（iOS Safari 限制），超过会自动等比缩小并提示。</li>
+      <li>本工具只调整格式、尺寸与体积，不保证报名审核通过；规格以报考省份公告为准。</li>
+    </ul>
   </div>
 
   <footer>
-    说明：转 JPG 时透明背景会填成白色；PNG 为无损格式，照片转 PNG 体积通常变大。目标大小模式会自动二分调整质量逼近上限，尺寸过大时建议同时限制最大边长。报名照限大小时可把目标设为上限以内（如教资照片不大于 200KB），但本工具只调整格式与体积，不保证报名审核通过，规格以报考省份公告为准。<br>
     隐私：纯前端本地处理，图片不上传服务器，页面不加载第三方统计脚本，关掉页面图片即消失。（同系列的表格清洗在线版不同：文件会上传到服务器内存中处理。）<br>
     作者是一名高二在读学生，负责提需求与验收；本工具主要由 AI（Muse）协助完成，在此致谢。同系列：
-    <a href="https://ka-ggg.github.io/table-cleaner/?utm_source=image-compress&utm_medium=footer">表格清洗</a> ·
-    <a href="https://ka-ggg.github.io/table-split-merge/?utm_source=image-compress&utm_medium=footer">表格拆分/合并</a> ·
-    <a href="https://ka-ggg.github.io/id-photo-bg/?utm_source=image-compress&utm_medium=footer">证件照换底色</a><br>
-    源码：<a href="https://github.com/ka-ggg/image-compress">github.com/ka-ggg/image-compress</a>（MIT）
+    <a href="https://ka-ggg.github.io/table-cleaner/?utm_source=image-compress&amp;utm_medium=footer">表格清洗</a> ·
+    <a href="https://ka-ggg.github.io/table-split-merge/?utm_source=image-compress&amp;utm_medium=footer">表格拆分/合并</a> ·
+    <a href="https://ka-ggg.github.io/id-photo-bg/?utm_source=image-compress&amp;utm_medium=footer">证件照换底色</a> ·
+    <a href="https://ka-ggg.github.io/image-watermark/?utm_source=image-compress&amp;utm_medium=footer">批量加水印</a><br>
+    源码：<a href="https://github.com/ka-ggg/image-compress">github.com/ka-ggg/image-compress</a>（MIT；第三方解码器许可见 vendor/*/NOTICE.md）
   </footer>
 </main>
 <script src="core.js"></script>
@@ -95,16 +182,54 @@
 (function () {
   'use strict';
   var C = window.ImageCompressCore;
-  var items = []; // {file, url, outBlob, outName, outDims}
   var $ = function (id) { return document.getElementById(id); };
+  var items = [];
+  var activePreset = '';
+  var activeCompare = -1;
+  var compareOutUrl = null;
+  var heicModulePromise = null;
+  var webpModulePromise = null;
+  var webpNativeCache = null;
 
+  function setStatus(t) { $('status').textContent = t || ''; }
+
+  function isHeicFile(f) { return /\.(heic|heif)$/i.test(f.name || '') || /image\/hei[cf]/i.test(f.type || ''); }
+  function isAcceptedFile(f) {
+    if (/^image\//.test(f.type || '')) return true;
+    return /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(f.name || '');
+  }
+  var HEIC_PLACEHOLDER = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="104" height="104"><rect width="104" height="104" rx="10" fill="#eef1f7"/><text x="52" y="58" text-anchor="middle" font-size="16" fill="#7a8398" font-family="sans-serif">HEIC</text></svg>');
+  // 解码后生成缩略图（HEIC 等浏览器 <img> 不能直接显示的格式也能有真实预览）
+  function makeThumb(obj, w, h) {
+    try {
+      var S = 104, cv = document.createElement('canvas'); cv.width = S; cv.height = S;
+      var ctx = cv.getContext('2d'); ctx.fillStyle = '#eef1f7'; ctx.fillRect(0, 0, S, S);
+      var s = Math.max(S / w, S / h), dw = w * s, dh = h * s;
+      ctx.drawImage(obj, (S - dw) / 2, (S - dh) / 2, dw, dh);
+      return cv.toDataURL('image/jpeg', 0.8);
+    } catch (e) { return ''; }
+  }
+
+  /* ---------- 文件列表 ---------- */
   function addFiles(fileList) {
+    var added = 0, skipped = 0;
     Array.prototype.forEach.call(fileList, function (f) {
-      if (!/^image\//.test(f.type)) return;
-      items.push({ file: f, url: URL.createObjectURL(f), outBlob: null, outName: '', outDims: null });
+      if (!isAcceptedFile(f)) { skipped++; return; }
+      items.push({ file: f, url: URL.createObjectURL(f), src: null, thumbData: '', outBlob: null, outUrl: '', outName: '',
+        outDims: null, outFmt: '', outBudget: null, maxKB: 0, minKB: 0, outNote: '', outWarn: '', outError: '' });
+      added++;
     });
+    if (added) {
+      var heicCount = items.filter(function (i) { return isHeicFile(i.file); }).length;
+      setStatus('已添加 ' + added + ' 张' + (skipped ? '，忽略 ' + skipped + ' 个非图片文件' : '') +
+        (heicCount ? '（含 HEIC：首次解码会按需加载约 1MB 本地解码器）' : '') + '，选好设置后点「开始压缩」。');
+    } else if (skipped) {
+      setStatus('没有可处理的图片文件（支持 JPG / PNG / WebP / HEIC / AVIF / GIF / BMP）。');
+    }
     render();
   }
+
   function render() {
     $('listPanel').hidden = items.length === 0;
     $('run').disabled = items.length === 0;
@@ -113,109 +238,468 @@
     var tb = $('tbody'); tb.innerHTML = '';
     items.forEach(function (it, idx) {
       var tr = document.createElement('tr');
-      var after = it.outBlob ? C.formatBytes(it.outBlob.size) + (it.outDims ? ' · ' + it.outDims.width + '×' + it.outDims.height : '') : '<span class="muted">待处理</span>';
-      var pct = it.outBlob ? C.savingsPct(it.file.size, it.outBlob.size) : null;
-      var change = pct === null ? '' : (pct >= 0 ? '<span class="ok">-' + pct + '%</span>' : '<span class="warn">+' + (-pct) + '%</span>');
-      tr.innerHTML = '<td><img alt=""></td><td></td><td>' + C.formatBytes(it.file.size) + '</td><td>' + after + '</td><td>' + change + '</td><td></td>';
-      tr.querySelector('img').src = it.url;
-      tr.children[1].textContent = it.file.name;
-      if (it.outBlob) {
-        var a = document.createElement('a');
-        a.textContent = '下载'; a.href = URL.createObjectURL(it.outBlob); a.download = it.outName;
-        tr.children[5].appendChild(a);
+      tr.dataset.index = String(idx);
+
+      var td0 = document.createElement('td');
+      var thumb = document.createElement('img'); thumb.className = 'thumb'; thumb.alt = '';
+      thumb.src = it.thumbData || (isHeicFile(it.file) ? HEIC_PLACEHOLDER : it.url);
+      td0.appendChild(thumb);
+
+      var td1 = document.createElement('td'); td1.className = 'fname'; td1.textContent = it.file.name;
+      var td2 = document.createElement('td'); td2.textContent = C.formatBytes(it.file.size);
+      var td3 = document.createElement('td');
+      if (it.outError) {
+        var err = document.createElement('span'); err.className = 'warn'; err.textContent = '失败：' + it.outError;
+        td3.appendChild(err);
+      } else if (it.outBlob) {
+        var fmt = C.FORMATS[it.outFmt];
+        var main = document.createElement('span');
+        main.textContent = C.formatBytes(it.outBlob.size) + (it.outDims ? ' · ' + it.outDims.width + '×' + it.outDims.height : '') + ' · ' + fmt.label;
+        td3.appendChild(main);
+        var b = it.outBudget;
+        if (b && b.maxBytes) {
+          var okMax = it.outBlob.size <= b.maxBytes;
+          var v1 = document.createElement('span');
+          v1.className = okMax ? 'ok' : 'warn';
+          v1.textContent = ' ' + (okMax ? '✓ ≤' + it.maxKB + 'KB' : '超上限');
+          td3.appendChild(v1);
+        }
+        if (b && b.minBytes) {
+          var okMin = it.outBlob.size >= b.minBytes;
+          var v2 = document.createElement('span');
+          v2.className = okMin ? 'ok' : 'warn';
+          v2.textContent = ' ' + (okMin ? '✓ ≥' + it.minKB + 'KB' : '低于下限');
+          td3.appendChild(v2);
+        }
+        if (it.outNote) {
+          var nl = document.createElement('div'); nl.className = 'note-line info'; nl.textContent = it.outNote;
+          td3.appendChild(nl);
+        }
+        if (it.outWarn) {
+          var wl = document.createElement('div'); wl.className = 'note-line'; wl.textContent = it.outWarn;
+          td3.appendChild(wl);
+        }
+      } else {
+        var wait = document.createElement('span'); wait.className = 'muted'; wait.textContent = '待处理';
+        td3.appendChild(wait);
       }
+
+      var td4 = document.createElement('td');
+      if (it.outBlob) {
+        var pct = C.savingsPct(it.file.size, it.outBlob.size);
+        var sp = document.createElement('span');
+        sp.className = pct >= 0 ? 'ok' : 'warn';
+        sp.textContent = pct >= 0 ? '-' + pct + '%' : '+' + (-pct) + '%';
+        td4.appendChild(sp);
+      }
+
+      var td5 = document.createElement('td'); td5.className = 'acts';
+      if (it.outBlob) {
+        var cmp = document.createElement('button');
+        cmp.type = 'button'; cmp.className = 'ghost small cmp-btn'; cmp.textContent = '对比';
+        cmp.addEventListener('click', function () { openCompare(idx); });
+        td5.appendChild(cmp);
+        var a = document.createElement('a');
+        a.className = 'dl-link'; a.textContent = '下载'; a.href = it.outUrl; a.download = it.outName;
+        td5.appendChild(a);
+      }
+
+      tr.appendChild(td0); tr.appendChild(td1); tr.appendChild(td2);
+      tr.appendChild(td3); tr.appendChild(td4); tr.appendChild(td5);
       tb.appendChild(tr);
     });
+    if (activeCompare >= 0 && (!items[activeCompare] || !items[activeCompare].outBlob)) closeCompare();
   }
 
-  function loadBitmap(file) {
-    if (window.createImageBitmap) return createImageBitmap(file);
+  /* ---------- 读取/解码源图 ---------- */
+  function withTimeout(p, ms, msg) {
+    return Promise.race([
+      Promise.resolve(p),
+      new Promise(function (_, rej) { setTimeout(function () { rej(new Error(msg)); }, ms); })
+    ]);
+  }
+  function loadImageElement(f) {
     return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(f);
       var img = new Image();
-      img.onload = function () { res(img); };
-      img.onerror = rej;
-      img.src = URL.createObjectURL(file);
+      img.onload = function () { URL.revokeObjectURL(url); res(img); };
+      img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('图片读取失败（文件可能损坏或格式不受支持）')); };
+      img.src = url;
     });
   }
-  function encode(canvas, mime, quality) {
-    return new Promise(function (res) { canvas.toBlob(res, mime, quality); });
+  async function nativeBitmap(f) {
+    if (!window.createImageBitmap) return null;
+    try {
+      var b = await createImageBitmap(f, { imageOrientation: 'from-image' });
+      if (b && b.width > 0 && b.height > 0) return b;
+      if (b && b.close) b.close();
+    } catch (e) { /* 继续尝试 */ }
+    try {
+      var b2 = await createImageBitmap(f);
+      if (b2 && b2.width > 0 && b2.height > 0) return b2;
+      if (b2 && b2.close) b2.close();
+    } catch (e2) { /* 继续尝试 */ }
+    return null;
+  }
+  async function loadSource(it) {
+    if (it.src) return it.src;
+    var f = it.file;
+    var bmp = await nativeBitmap(f);
+    if (bmp) {
+      it.src = { obj: bmp, kind: 'bitmap', width: bmp.width, height: bmp.height };
+      it.thumbData = makeThumb(it.src.obj, it.src.width, it.src.height);
+      return it.src;
+    }
+    if (isHeicFile(f)) {
+      try {
+        if (!heicModulePromise) heicModulePromise = import('./vendor/heic/decode.js');
+        var mod = await heicModulePromise;
+        var buf = await f.arrayBuffer();
+        var imgData = await withTimeout(mod.default(buf), 90000, 'HEIC 解码超时');
+        if (!imgData || !imgData.width) throw new Error('解码结果为空');
+        var cv = document.createElement('canvas');
+        cv.width = imgData.width; cv.height = imgData.height;
+        cv.getContext('2d').putImageData(imgData, 0, 0);
+        it.src = { obj: cv, kind: 'canvas', width: imgData.width, height: imgData.height };
+        it.thumbData = makeThumb(it.src.obj, it.src.width, it.src.height);
+        return it.src;
+      } catch (e) {
+        throw new Error('HEIC 解码失败（' + (e && e.message ? e.message : '文件损坏或格式不受支持') + '）。可在手机相册里导出为 JPG 后再试。');
+      }
+    }
+    var img = await loadImageElement(f);
+    it.src = { obj: img, kind: 'image', width: img.naturalWidth, height: img.naturalHeight };
+    it.thumbData = makeThumb(it.src.obj, it.src.width, it.src.height);
+    return it.src;
   }
 
-  async function processOne(it) {
-    var fmtKey = $('format').value, fmt = C.FORMATS[fmtKey];
-    var maxSide = parseInt($('maxSide').value, 10);
-    var targetKB = parseFloat($('targetKB').value) || 0;
-    var bmp = await loadBitmap(it.file);
-    var dims = C.targetDims(bmp.width, bmp.height, maxSide);
-    var canvas = document.createElement('canvas');
-    canvas.width = dims.width; canvas.height = dims.height;
-    var ctx = canvas.getContext('2d');
+  /* ---------- 编码 ---------- */
+  function drawToCanvas(source, dims, fmtKey) {
+    var cv = document.createElement('canvas');
+    cv.width = dims.width; cv.height = dims.height;
+    var ctx = cv.getContext('2d');
     if (fmtKey === 'jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, dims.width, dims.height); }
-    ctx.drawImage(bmp, 0, 0, dims.width, dims.height);
-    if (bmp.close) bmp.close();
-    var quality = parseInt($('quality').value, 10) / 100;
-    var blob = await encode(canvas, fmt.mime, fmt.lossy ? quality : undefined);
-    if (targetKB > 0 && fmt.lossy && blob && blob.size > targetKB * 1024) {
-      var lo = 0.05, hi = quality, best = blob;
-      for (var i = 0; i < 8; i++) {
-        var step = C.nextQuality(lo, hi, blob.size, targetKB * 1024);
-        if (!step) break;
-        lo = step.lo; hi = step.hi;
-        blob = await encode(canvas, fmt.mime, step.quality);
-        if (blob.size <= targetKB * 1024) { best = blob; if (hi - lo <= 0.02) break; }
-        else best = blob;
+    ctx.imageSmoothingEnabled = true;
+    if ('imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(source, 0, 0, dims.width, dims.height);
+    return cv;
+  }
+  function canvasToBlob(cv, mime, quality) {
+    return new Promise(function (res) {
+      try { cv.toBlob(function (b) { res(b); }, mime, quality); }
+      catch (e) { res(null); }
+    });
+  }
+  function webpNativeSupported() {
+    if (webpNativeCache !== null) return webpNativeCache;
+    try {
+      var c = document.createElement('canvas'); c.width = 1; c.height = 1;
+      webpNativeCache = c.toDataURL('image/webp').indexOf('data:image/webp') === 0;
+    } catch (e) { webpNativeCache = false; }
+    return webpNativeCache;
+  }
+  async function encodeCanvas(cv, fmtKey, quality) {
+    var fmt = C.FORMATS[fmtKey];
+    if (fmtKey === 'webp') {
+      if (webpNativeSupported()) {
+        var nb = await canvasToBlob(cv, 'image/webp', quality);
+        if (nb && nb.type === 'image/webp' &&
+            C.sniffImageMime(new Uint8Array(await nb.slice(0, 16).arrayBuffer())) === 'image/webp') {
+          return nb;
+        }
       }
-      // 若仍超限，逐步缩小尺寸再试
-      var scale = 0.8;
-      while (best.size > targetKB * 1024 && scale >= 0.2) {
-        var d2 = { width: Math.max(1, Math.round(dims.width * scale)), height: Math.max(1, Math.round(dims.height * scale)) };
-        var c2 = document.createElement('canvas'); c2.width = d2.width; c2.height = d2.height;
-        var x2 = c2.getContext('2d');
-        if (fmtKey === 'jpeg') { x2.fillStyle = '#ffffff'; x2.fillRect(0, 0, d2.width, d2.height); }
-        x2.drawImage(canvas, 0, 0, d2.width, d2.height);
-        best = await encode(c2, fmt.mime, 0.6);
-        dims = d2; scale -= 0.2;
+      // Safari 等不能原生编码 WebP：按需加载本地 WASM 编码器，避免 PNG-in-WebP 坏文件
+      try {
+        if (!webpModulePromise) webpModulePromise = import('./vendor/webp/encode.js');
+        var mod = await webpModulePromise;
+        var imgData = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height);
+        var buf = await mod.default(imgData, { quality: Math.round((quality == null ? 0.8 : quality) * 100) });
+        var wb = new Blob([buf], { type: 'image/webp' });
+        if (C.sniffImageMime(new Uint8Array(await wb.slice(0, 16).arrayBuffer())) !== 'image/webp') {
+          throw new Error('编码器输出校验失败');
+        }
+        return wb;
+      } catch (e) {
+        throw new Error('此浏览器不能原生编码 WebP，本地 WebP 编码器加载/编码失败（' +
+          (e && e.message ? e.message : '未知错误') + '）。请改用 JPG 或 PNG。');
       }
-      blob = best;
     }
-    it.outBlob = blob; it.outName = C.outputName(it.file.name, fmtKey); it.outDims = dims;
+    var blob = await canvasToBlob(cv, fmt.mime, fmt.lossy ? quality : undefined);
+    if (!blob) throw new Error('浏览器编码 ' + fmt.label + ' 失败');
+    if (blob.type !== fmt.mime) {
+      throw new Error('浏览器返回了 ' + (blob.type || '未知格式') + '，不是 ' + fmt.label + '（已阻止导出坏文件）');
+    }
+    return blob;
+  }
+
+  /* ---------- 处理单张 ---------- */
+  async function processOne(it) {
+    it.outError = ''; it.outNote = ''; it.outWarn = '';
+    var fmtKey = $('format').value;
+    var fmt = C.FORMATS[fmtKey];
+    var maxSide = parseInt($('maxSide').value, 10) || 0;
+    var baseQ = (parseInt($('quality').value, 10) || 80) / 100;
+    var maxKB = parseFloat($('targetKB').value) || 0; if (maxKB < 0) maxKB = 0;
+    var minKB = parseFloat($('minKB').value) || 0; if (minKB < 0) minKB = 0;
+    var budget = C.kbBudget(maxKB, minKB);
+    if (budget.conflict) throw new Error('最小 KB 必须小于最大 KB');
+
+    var src = await loadSource(it);
+    var dims0 = C.targetDims(src.width, src.height, maxSide);
+    var fit = C.fitCanvasLimit(dims0.width, dims0.height);
+    var dims = { width: fit.width, height: fit.height };
+    var notes = [];
+    if (fit.scaled) notes.push('像素超过画布上限，已等比缩至 ' + fit.width + '×' + fit.height);
+
+    async function encodeDims(d, q) {
+      var cv = drawToCanvas(src.obj, d, fmtKey);
+      return encodeCanvas(cv, fmtKey, fmt.lossy ? q : undefined);
+    }
+
+    var blob = null, finalDims = dims;
+    if (!budget.maxBytes && !budget.minBytes) {
+      blob = await encodeDims(dims, baseQ);
+    } else if (!fmt.lossy) {
+      blob = await encodeDims(dims, baseQ);
+      var guardPng = 0;
+      while (budget.maxBytes && blob.size > budget.maxBytes && Math.min(finalDims.width, finalDims.height) > 24 && guardPng++ < 14) {
+        finalDims = { width: Math.max(1, Math.round(finalDims.width * 0.85)), height: Math.max(1, Math.round(finalDims.height * 0.85)) };
+        blob = await encodeDims(finalDims, baseQ);
+      }
+      if (budget.maxBytes && blob.size > budget.maxBytes && Math.max(finalDims.width, finalDims.height) > 1) {
+        // 最后一次尽力缩到 24px 附近
+      } else if (finalDims.width !== dims.width) {
+        notes.push('为达到目标大小，尺寸已缩至 ' + finalDims.width + '×' + finalDims.height);
+      }
+    } else {
+      var cur = dims, qSeed = baseQ, res = null, guard = 0, scaledByKB = false;
+      while (guard++ < 12) {
+        var cache = new Map();
+        var measure = async function (q) {
+          var key = Math.round(q * 1000) / 1000;
+          if (!cache.has(key)) cache.set(key, await encodeDims(cur, key));
+          return cache.get(key).size;
+        };
+        res = await C.searchQuality(measure, { quality: qSeed, maxBytes: budget.maxBytes, minBytes: budget.minBytes });
+        if (!res.over) {
+          var fk = Math.round(res.quality * 1000) / 1000;
+          blob = cache.get(fk) || await encodeDims(cur, fk);
+          break;
+        }
+        if (Math.min(cur.width, cur.height) <= 24) {
+          var fk2 = Math.round(res.quality * 1000) / 1000;
+          blob = cache.get(fk2) || await encodeDims(cur, fk2);
+          break;
+        }
+        cur = { width: Math.max(24, Math.round(cur.width * 0.85)), height: Math.max(24, Math.round(cur.height * 0.85)) };
+        scaledByKB = true;
+        qSeed = baseQ;
+      }
+      finalDims = cur;
+      if (scaledByKB) notes.push('为达到目标大小，尺寸自动缩至 ' + finalDims.width + '×' + finalDims.height);
+    }
+
+    if (!blob) throw new Error('处理失败：未生成输出');
+    var magic = C.sniffImageMime(new Uint8Array(await blob.slice(0, 16).arrayBuffer()));
+    if (magic !== fmt.mime) throw new Error('输出格式校验失败：期望 ' + fmt.label + '，实际 ' + (magic || '未知'));
+
+    if (it.outUrl) URL.revokeObjectURL(it.outUrl);
+    it.outBlob = blob;
+    it.outUrl = URL.createObjectURL(blob);
+    it.outName = C.outputName(it.file.name, fmtKey);
+    it.outDims = finalDims;
+    it.outFmt = fmtKey;
+    it.outBudget = budget;
+    it.maxKB = maxKB;
+    it.minKB = minKB;
+    it.outNote = notes.join('；');
+    it.outWarn = '';
+    if (budget.maxBytes && blob.size > budget.maxBytes) {
+      it.outWarn = '仍超过上限 ' + maxKB + 'KB（当前 ' + C.formatBytes(blob.size) + '；已缩到 ' +
+        finalDims.width + '×' + finalDims.height + '，建议减小最大边长或改 JPG）';
+    } else if (budget.minBytes && blob.size < budget.minBytes) {
+      it.outWarn = '低于下限 ' + minKB + 'KB（当前 ' + C.formatBytes(blob.size) + '，当前像素/格式下无法在不超上限的前提下达到）';
+    }
   }
 
   $('run').addEventListener('click', async function () {
-    $('run').disabled = true;
+    if (!items.length) return;
+    $('run').disabled = true; $('zip').disabled = true;
+    closeCompare();
+    var ok = 0, fail = 0;
     for (var i = 0; i < items.length; i++) {
-      $('status').textContent = '处理中 ' + (i + 1) + '/' + items.length + '…';
-      try { await processOne(items[i]); }
-      catch (e) { $('status').textContent = items[i].file.name + ' 处理失败：' + e.message; }
+      var it = items[i];
+      if (it.outUrl) { URL.revokeObjectURL(it.outUrl); it.outUrl = ''; }
+      it.outBlob = null; it.outError = ''; it.outNote = ''; it.outWarn = '';
+      setStatus('处理中 ' + (i + 1) + '/' + items.length + '：' + it.file.name + '…');
+      render();
+      try { await processOne(it); ok++; }
+      catch (e) { fail++; it.outError = (e && e.message) ? e.message : String(e); }
       render();
     }
-    $('status').textContent = '完成，共 ' + items.length + ' 张。';
-    if (items.some(function (i) { return i.outBlob; })) $('done-card').hidden = false;
     $('run').disabled = false;
+    $('zip').disabled = !items.some(function (x) { return x.outBlob; });
+    $('done-card').hidden = !items.some(function (x) { return x.outBlob; });
+    setStatus(fail ? ('完成 ' + ok + '/' + items.length + ' 张，' + fail + ' 张失败（原因见表格）') : ('完成，共 ' + ok + ' 张。'));
   });
+
   $('zip').addEventListener('click', async function () {
+    var done = items.filter(function (i) { return i.outBlob; });
+    if (!done.length) return;
+    var names = C.dedupeNames(done.map(function (i) { return i.outName; }));
     var files = [];
-    for (var i = 0; i < items.length; i++) {
-      if (!items[i].outBlob) continue;
-      files.push({ name: items[i].outName, data: new Uint8Array(await items[i].outBlob.arrayBuffer()) });
+    for (var i = 0; i < done.length; i++) {
+      files.push({ name: names[i], data: new Uint8Array(await done[i].outBlob.arrayBuffer()) });
     }
+    var url = URL.createObjectURL(C.buildZip(files));
     var a = document.createElement('a');
-    a.href = URL.createObjectURL(C.buildZip(files)); a.download = 'compressed-images.zip'; a.click();
+    a.href = url; a.download = 'compressed-images.zip'; a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    setStatus('已打包 ' + done.length + ' 张为 compressed-images.zip。');
   });
-  $('clear').addEventListener('click', function () { items = []; $('status').textContent = ''; $('done-card').hidden = true; render(); });
-  $('quality').addEventListener('input', function () { $('qualityVal').textContent = this.value; });
-  $('format').addEventListener('change', function () {
-    $('qualityWrap').style.opacity = C.FORMATS[this.value].lossy ? '1' : '0.4';
+
+  $('clear').addEventListener('click', function () {
+    items.forEach(function (it) {
+      if (it.url) URL.revokeObjectURL(it.url);
+      if (it.outUrl) URL.revokeObjectURL(it.outUrl);
+      if (it.src && it.src.kind === 'bitmap' && it.src.obj.close) it.src.obj.close();
+    });
+    items = [];
+    activeCompare = -1;
+    closeCompare();
+    $('done-card').hidden = true;
+    setStatus('');
+    render();
   });
-  var drop = $('drop');
-  drop.addEventListener('click', function () { $('file').click(); });
-  $('file').addEventListener('change', function () { addFiles(this.files); this.value = ''; });
-  ['dragover', 'dragenter'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
-  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
-  drop.addEventListener('drop', function (e) { addFiles(e.dataTransfer.files); });
+
+  /* ---------- 对比预览 ---------- */
+  function closeCompare() {
+    activeCompare = -1;
+    if (compareOutUrl) { URL.revokeObjectURL(compareOutUrl); compareOutUrl = null; }
+    $('comparePanel').hidden = true;
+    $('cmpBase').removeAttribute('src');
+    $('cmpOverlay').removeAttribute('src');
+  }
+  function updateClip() {
+    var v = Number($('cmpRange').value);
+    $('cmpOverlay').style.clipPath = 'inset(0 0 0 ' + v + '%)';
+  }
+  function openCompare(idx) {
+    var it = items[idx];
+    if (!it || !it.outBlob) return;
+    closeCompare();
+    activeCompare = idx;
+    compareOutUrl = URL.createObjectURL(it.outBlob);
+    $('cmpBase').src = it.url;
+    $('cmpOverlay').src = compareOutUrl;
+    $('cmpTitle').textContent = '对比预览 · ' + it.file.name;
+    $('cmpBefore').textContent = C.formatBytes(it.file.size) + ' · ' + it.src.width + '×' + it.src.height;
+    $('cmpAfter').textContent = C.formatBytes(it.outBlob.size) + ' · ' + it.outDims.width + '×' + it.outDims.height + ' · ' + C.FORMATS[it.outFmt].label;
+    $('cmpRange').value = 50;
+    updateClip();
+    $('comparePanel').hidden = false;
+    if ($('comparePanel').scrollIntoView) $('comparePanel').scrollIntoView({ block: 'center' });
+  }
+  $('cmpRange').addEventListener('input', updateClip);
+  $('cmpClose').addEventListener('click', closeCompare);
+
+  /* ---------- 预设与设置 ---------- */
+  C.PRESETS.forEach(function (p) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = p.label; b.dataset.preset = p.key;
+    b.addEventListener('click', function () { applyPreset(p); });
+    $('presetRow').appendChild(b);
+  });
+  function syncPresetChips() {
+    Array.prototype.forEach.call(document.querySelectorAll('#presetRow .chip'), function (b) {
+      b.classList.toggle('on', b.dataset.preset === activePreset);
+    });
+  }
+  function updateQualityState() {
+    var isPng = $('format').value === 'png';
+    $('quality').disabled = isPng;
+    $('qualityWrap').style.opacity = isPng ? '0.45' : '1';
+  }
+  function updateBudgetHint() {
+    var maxKB = parseFloat($('targetKB').value) || 0;
+    var minKB = parseFloat($('minKB').value) || 0;
+    var b = C.kbBudget(maxKB, minKB);
+    var msg = '';
+    if (b.conflict) {
+      msg = '⚠ 最小 KB 必须小于最大 KB，否则无法同时满足。';
+    } else if (maxKB > 0 || minKB > 0) {
+      var parts = [];
+      if (b.maxBytes) parts.push('上限 ' + maxKB + 'KB → 实际预算 ' + C.formatBytes(b.maxBytes) + '（留约 3% 余量）');
+      if (b.minBytes) parts.push('下限 ' + minKB + 'KB');
+      if ($('format').value === 'png' && b.maxBytes) parts.push('PNG 无损，只能靠缩小尺寸达标');
+      msg = parts.join('；');
+    }
+    $('budgetHint').textContent = msg;
+    $('budgetHint').className = 'small ' + (b.conflict ? 'warn' : 'muted');
+  }
+  function invalidateResults(msg) {
+    var had = false;
+    items.forEach(function (it) {
+      if (it.outBlob) had = true;
+      if (it.outUrl) { URL.revokeObjectURL(it.outUrl); it.outUrl = ''; }
+      it.outBlob = null; it.outName = ''; it.outDims = null; it.outFmt = ''; it.outBudget = null;
+      it.maxKB = 0; it.minKB = 0; it.outNote = ''; it.outWarn = ''; it.outError = '';
+    });
+    closeCompare();
+    $('done-card').hidden = true;
+    if (had) setStatus(msg || '设置已变更，请重新点「开始压缩」。');
+    render();
+    updateBudgetHint();
+  }
+  function applyPreset(p) {
+    activePreset = p.key;
+    $('format').value = p.format;
+    $('quality').value = p.quality; $('qualityVal').textContent = p.quality;
+    $('maxSide').value = String(p.maxSide);
+    $('targetKB').value = p.targetKB || 0;
+    $('minKB').value = p.minKB || 0;
+    $('presetDesc') && ($('presetDesc').textContent = p.desc);
+    updateQualityState();
+    syncPresetChips();
+    invalidateResults();
+  }
+  function onManualChange() {
+    activePreset = '';
+    syncPresetChips();
+    updateQualityState();
+    invalidateResults();
+  }
+  $('format').addEventListener('change', onManualChange);
+  $('maxSide').addEventListener('change', onManualChange);
+  $('quality').addEventListener('input', function () { $('qualityVal').textContent = this.value; onManualChange(); });
+  $('targetKB').addEventListener('input', onManualChange);
+  $('minKB').addEventListener('input', onManualChange);
+  // 预设描述行
+  (function () {
+    var d = document.createElement('span');
+    d.id = 'presetDesc'; d.className = 'preset-desc';
+    $('presetRow').appendChild(d);
+  })();
+
+  /* ---------- 输入事件 ---------- */
+  var drop = $('drop'), fileInput = $('file');
+  drop.addEventListener('click', function () { fileInput.click(); });
+  drop.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+  fileInput.addEventListener('change', function () { addFiles(this.files); this.value = ''; });
+  ['dragover', 'dragenter'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); });
+  });
+  drop.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files); });
   document.addEventListener('paste', function (e) {
-    if (e.clipboardData && e.clipboardData.files.length) addFiles(e.clipboardData.files);
+    if (e.clipboardData && e.clipboardData.files && e.clipboardData.files.length) addFiles(e.clipboardData.files);
   });
+
+  updateQualityState();
+  updateBudgetHint();
+  render();
 })();
 </script>
 <!-- 访问统计（GoatCounter，可插拔）：默认关闭，GOATCOUNTER_CODE 留空时不加载任何外部脚本。
